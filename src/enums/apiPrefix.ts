@@ -1,0 +1,6 @@
+export const API_PREFIX = {
+  CARSGROUPS: 'CARSGROUPS',
+  LOCATIONS: 'LOCATIONS',
+  MODELS: 'MODELOS ',
+  OFFERS: 'OFERTAS'
+} as const
