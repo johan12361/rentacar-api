@@ -1,9 +1,9 @@
 import axios from 'axios'
-import { API_PREFIX } from '../enums/apiPrefix'
-import { generateSignature } from '../utils/generateSignature'
-import { xmlParser } from '../utils/xmlParser'
+import { API_PREFIX } from '../enums/apiPrefix.js'
+import { generateSignature } from '../utils/generateSignature.js'
+import { xmlParser } from '../utils/xmlParser.js'
 
-import type { Credentials } from '../types/client'
+import type { Credentials } from '../types/client.js'
 
 //FIX no funciona el endpoint
 export async function getCarsGroups(credentials: Credentials, carGroup: string): Promise<undefined> {
@@ -25,5 +25,5 @@ export async function getCarsGroups(credentials: Credentials, carGroup: string):
   })
   const rawJson = xmlParser.parse(response.data)
 
-  return rawJson
+  return rawJson.Cargestion
 }

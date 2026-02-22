@@ -16,3 +16,17 @@ export interface GetGroupOffersPayload {
   custMail?: string
   custPass?: string
 }
+
+export interface BookingPayload {
+  yourReference: string
+  pickupDatetime: Date
+  dropOffDatetime: Date
+  pickupStation: number
+  dropOffStation: number
+  carGroup: string
+  carModel: string
+  driverName: string
+  driverSurname: string
+  custMail: string
+  voucher: string
+}

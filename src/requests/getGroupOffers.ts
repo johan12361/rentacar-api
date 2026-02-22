@@ -1,10 +1,10 @@
 import axios from 'axios'
-import { API_PREFIX } from '../enums/apiPrefix'
-import { generateSignature } from '../utils/generateSignature'
-import { xmlParser } from '../utils/xmlParser'
+import { API_PREFIX } from '../enums/apiPrefix.js'
+import { generateSignature } from '../utils/generateSignature.js'
+import { xmlParser } from '../utils/xmlParser.js'
 
-import type { Credentials } from '../types/client'
-import type { OfferRequest } from '../types/request'
+import type { Credentials } from '../types/client.js'
+import type { OfferRequest } from '../types/request.js'
 
 export async function getGroupOffers(credentials: Credentials, offerRequest: OfferRequest): Promise<undefined> {
   const signature = generateSignature(API_PREFIX.OFFERS, credentials.userId, credentials.password)

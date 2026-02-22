@@ -1,14 +1,16 @@
 // requests
-import { getCarsGroups } from '../requests/getCarsGroups'
-import { getLocationsList } from '../requests/getLocationsList'
-import { getGroupsDefinitions } from '../requests/getGroupsDefinitions'
-import { getEquipmentDefinitions } from '../requests/getEquipmentDefinitions'
-import { getGroupOffers } from '../requests/getGroupOffers'
+import { getCarsGroups } from '../requests/getCarsGroups.js'
+import { getLocationsList } from '../requests/getLocationsList.js'
+import { getGroupsDefinitions } from '../requests/getGroupsDefinitions.js'
+import { getEquipmentDefinitions } from '../requests/getEquipmentDefinitions.js'
+import { getGroupOffers } from '../requests/getGroupOffers.js'
+import { getStatus } from '../requests/getStatus.js'
+import { bookingRequest } from '../requests/bookingRequest.js'
 
 // utils
-import { formatDatetime } from '../utils/formaDatetime'
+import { formatDatetime } from '../utils/formaDatetime.js'
 
-import type { Credentials, GetGroupOffersPayload } from '../types/client'
+import type { Credentials, GetGroupOffersPayload, BookingPayload } from '../types/client.js'
 
 export class Client {
   private readonly credentials: Credentials
@@ -45,5 +47,22 @@ export class Client {
       dropOffStation: payload.dropOffStation
     }
     return await getGroupOffers(this.credentials, offerRequest)
+  }
+
+  public async getStatus(reference: string, ourReference: string): Promise<unknown> {
+    return await getStatus(this.credentials, reference, ourReference)
+  }
+
+  public async booking(booking: BookingPayload): Promise<unknown> {
+    const [pickupDate, pickupTime] = formatDatetime(booking.pickupDatetime)
+    const [dropOffDate, dropOffTime] = formatDatetime(booking.dropOffDatetime)
+    const bookingRequestPayload = {
+      ...booking,
+      pickupDate,
+      pickupTime,
+      dropOffDate,
+      dropOffTime
+    }
+    return await bookingRequest(this.credentials, bookingRequestPayload)
   }
 }

@@ -1,14 +1,14 @@
 import axios from 'axios'
-import { API_PREFIX } from '../enums/apiPrefix'
-import { generateSignature } from '../utils/generateSignature'
-import { xmlParser } from '../utils/xmlParser'
+import { API_PREFIX } from '../enums/apiPrefix.js'
+import { generateSignature } from '../utils/generateSignature.js'
+import { xmlParser } from '../utils/xmlParser.js'
 
-import type { Credentials } from '../types/client'
+import type { Credentials } from '../types/client.js'
 
 export async function getLocationsList(credentials: Credentials): Promise<unknown> {
   const signature = generateSignature(API_PREFIX.LOCATIONS, credentials.userId, credentials.password)
   const xmlBody = `
-        <Cargestion version="2.0">
+        <Cargestion version="3.0">
           <Operacion>GetLocationsList</Operacion>
           <LoginId>${credentials.userId}</LoginId>
           <Signature>${signature}</Signature>
